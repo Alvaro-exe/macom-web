@@ -1,0 +1,404 @@
+/* ==========================================================================
+   MACOM - Pilot Roster & Document Management Stylesheet
+   ========================================================================== */
+
+/* Pilot Roster Grid */
+.roster-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.roster-title h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-main);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Pilot Card */
+.pilot-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pilot-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), var(--glow-primary);
+}
+
+.pilot-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 4px; height: 100%;
+  background: var(--color-primary);
+}
+
+.pilot-card-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pilot-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  background: #0f172a;
+  border: 1px solid var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.pilot-info-primary h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.pilot-callsign {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-amber);
+  font-weight: bold;
+}
+
+.pilot-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  background: rgba(8, 12, 20, 0.6);
+  padding: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid rgba(56, 75, 108, 0.3);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.detail-val {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.pilot-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* Documents Workspace */
+.docs-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .docs-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.docs-sidebar {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.doc-filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.doc-item-card {
+  background: rgba(14, 19, 31, 0.8);
+  border: 1px solid rgba(56, 75, 108, 0.4);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.doc-item-card:hover {
+  background: rgba(22, 30, 48, 0.9);
+  border-color: var(--color-primary);
+}
+
+.doc-item-card.active {
+  border-color: var(--color-primary);
+  background: rgba(0, 230, 153, 0.1);
+  box-shadow: 0 0 10px rgba(0, 230, 153, 0.15);
+}
+
+.doc-item-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.doc-item-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+/* Official Document Paper Container (Military Briefing Sheet) */
+.doc-viewer-card {
+  background: var(--bg-panel-solid);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 650px;
+}
+
+.doc-paper {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 4px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  min-height: 700px;
+  overflow: hidden;
+}
+
+/* Military Official Header in Paper */
+.paper-header {
+  border-bottom: 3px double #1e293b;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.paper-emblem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.paper-macom-seal {
+  width: 56px;
+  height: 56px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-align: center;
+  line-height: 1;
+}
+
+.paper-title-box h3 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.paper-title-box p {
+  font-size: 0.75rem;
+  color: #4b5563;
+  font-weight: 600;
+}
+
+.paper-classification {
+  border: 2px solid #dc2626;
+  color: #dc2626;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.paper-doc-type-banner {
+  background: #f1f5f9;
+  border-left: 4px solid #0f172a;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Fields Table Grid in Document Paper */
+.paper-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.paper-field-item {
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.paper-field-item.full-row {
+  grid-column: 1 / -1;
+}
+
+.paper-field-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.paper-field-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #334155;
+  text-transform: uppercase;
+}
+
+.paper-field-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Footer Stamp & Signature Box */
+.paper-footer {
+  margin-top: 3rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.paper-stamp-box {
+  border: 2px dashed #94a3b8;
+  padding: 0.75rem 1.25rem;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.paper-stamp-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 1px;
+}
+
+.paper-signature-line {
+  border-top: 1px solid #000;
+  width: 200px;
+  text-align: center;
+  padding-top: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Document Action Buttons Toolbar */
+.doc-actions-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* PRINT MEDIA STYLES (PDF & Native Print) */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #doc-paper-printable, #doc-paper-printable * {
+    visibility: visible;
+  }
+  #doc-paper-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+    padding: 0;
+  }
+}
